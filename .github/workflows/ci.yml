@@ -1,0 +1,29 @@
+name: SentinelVision CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Syntax check — liveness_engine
+        run: python -c "from src.liveness_engine import compute_liveness_score; print('liveness_engine OK')"
+
+      - name: Syntax check — streamlit_app
+        run: python -c "import streamlit_app; print('streamlit_app OK')"
