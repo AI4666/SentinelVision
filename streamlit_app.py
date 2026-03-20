@@ -254,6 +254,37 @@ with col_right:
 
     st.markdown("")
 
+    # InsightFace analysis card
+    insight_json = verdict.insightface_result.analysis_json
+    if insight_json:
+        st.markdown('<div class="reasoning-card">', unsafe_allow_html=True)
+        st.markdown("<h3>👤 InsightFace Analysis</h3>", unsafe_allow_html=True)
+        display_items = {
+            "detection_confidence": verdict.insightface_result.detection_confidence,
+            "embedding_norm": verdict.insightface_result.embedding_norm,
+            "landmark_symmetry": verdict.insightface_result.landmark_symmetry,
+            "pose": verdict.insightface_result.pose,
+        }
+        for key, val in display_items.items():
+            if isinstance(val, dict):
+                val_str = ", ".join(f"{k}: {v}" for k, v in val.items())
+            elif isinstance(val, float):
+                val_str = f"{val:.4f}"
+            else:
+                val_str = str(val)
+            st.markdown(
+                f'<div class="json-row">'
+                f'<span class="json-key">{key}</span>'
+                f'<span>{val_str}</span>'
+                f"</div>",
+                unsafe_allow_html=True,
+            )
+        st.markdown("</div>", unsafe_allow_html=True)
+    else:
+        st.warning("No InsightFace analysis available.")
+
+    st.markdown("")
+
     # Decision badge
     score = verdict.total_score
     if score >= 75:
