@@ -2,6 +2,8 @@
 # Core ML
 ultralytics>=8.0.0
 moondream>=0.0.1
+insightface>=0.7.3
+onnxruntime>=1.16.0
 
 # Dashboard & Visualization
 streamlit>=1.30.0

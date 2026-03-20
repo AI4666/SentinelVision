@@ -218,7 +218,7 @@ with col_left:
     st.markdown("### 🖼️ Detection Overlay")
     overlay = draw_bounding_boxes(image_bgr, verdict.yolo_result)
     overlay_rgb = cv2.cvtColor(overlay, cv2.COLOR_BGR2RGB)
-    st.image(overlay_rgb, use_container_width=True)
+    st.image(overlay_rgb, width="stretch")
 
     # Quick stats row
     c1, c2, c3 = st.columns(3)
@@ -310,7 +310,7 @@ gauge.update_layout(
     plot_bgcolor="rgba(0,0,0,0)",
     font={"family": "Inter, sans-serif"},
 )
-st.plotly_chart(gauge, use_container_width=True)
+st.plotly_chart(gauge, width="stretch")
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Architect's Decision Log
